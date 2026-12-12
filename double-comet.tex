@@ -1,0 +1,237 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,geometry,tikz,fancyhdr,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=.86in,top=.89in,bottom=.82in,headheight=15pt}
+\definecolor{ink}{HTML}{124C56}
+\definecolor{wash}{HTML}{ECF6F4}
+\definecolor{rust}{HTML}{AF522B}
+\hypersetup{pdftitle={The double-comet conjecture for trees},pdfauthor={Nicholas Perry}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textbf{Spectral graph theory}\quad The double-comet conjecture}
+\fancyhead[R]{\small\color{ink}Research draft\quad 12 December 2026}
+\fancyfoot[L]{\small\color{ink}Nicholas Perry}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength\parindent{0pt}\setlength\parskip{4pt}
+\newcommand{\hd}[1]{\par\medskip{\large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\inv}{g^{-1}}
+\newcommand{\half}{\tfrac12}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries The double-comet conjecture for trees\par}
+\smallskip
+Nicholas Perry \quad \href{https://orcid.org/0009-0006-4412-4445}{\small ORCID 0009-0006-4412-4445}
+\hfill {\small Independent researcher, Council Bluffs, Iowa}
+
+For a tree $T$ on $n\ge2$ vertices let $R=\lambda_1(T)$ and $\beta=\lambda_2(T)$ be its two largest adjacency eigenvalues, counted with multiplicity. Write $g=R-\beta$. Attach $k$ leaves to each end of a path on $\ell\ge2$ vertices to form $C(k,\ell)$, a balanced double comet.
+\panel{\lead{Theorem.} For every $n\ge2$, every tree minimizing $g$ among trees on $n$ vertices is a $C(k,n-2k)$.}
+\begin{center}
+\begin{tikzpicture}[x=.74cm,y=.74cm,ink,line width=.9pt]
+\draw (0,0)--(10,0);
+\foreach \i in {1,...,9} \fill (\i,0) circle(2.4pt);
+\foreach \i/\angle in {0/180,10/0}{
+\foreach \j in {-82,-41,0,41,82}{
+\draw (\i,0)--++({\angle+\j}:1.13) node[fill=ink,circle,inner sep=2.5pt] {};}
+\fill[rust] (\i,0) circle(3.4pt);}
+\node[font=\small] at (5,-.72){$C(5,11)$ on 21 vertices};
+\end{tikzpicture}
+\end{center}
+Jovovi\'c, Koledin and Stani\'c [1, Conjecture 2.1] asked whether some double comet always minimizes the gap. They checked $n\le20$. Cai, Chen and Zhang [2, Theorem 1.2] proved the stronger assertion above for $n\ge200$. Our contribution is the missing interval $21\le n\le199$. Uniqueness of the optimal $k$ is a separate question.
+
+The key is to charge every off-path vertex that is not adjacent to a Perron maximum against a single real-valued bound. This permits a finite proof using integer arithmetic. For completeness we also give a separate check below 21 and a short derivation for $n\ge200$.
+
+\hd{1. Two rooted components}
+We recall the spectral-center argument of [2, Lemmas 6.1--6.2]. Assume $n\ge21$, so $\beta\ge0$ by interlacing on two nonadjacent vertices. There are two possibilities.
+
+\lead{Edge center ($v=0$).} Cutting an edge gives two components $H_1,H_2$ rooted at the cut endpoints $a_i$, each with spectral radius $r_i>\beta$.
+
+\lead{Vertex center ($v=1$).} Deleting a vertex gives at least two components of radius $\beta$. Take two of them as $H_i$, rooted at the former neighbors of the deleted vertex. Let $z$ count the vertices of unused components, with $z=0$ for an edge center.
+
+Indeed, at each vertex at most one component after deletion has radius above $\beta$, by interlacing. If every vertex has one, point toward it. A directed cycle must be a mutual pair, giving the cut edge. Otherwise pick a vertex with none. Since the largest eigenvalue of the deletion is at least $\beta$, some component has radius $\beta$. Multiplying the restricted $\beta$-eigenvector equation by its positive Perron vector forces the deleted coordinate to vanish. The equation there requires at least two nonzero branches, both of radius $\beta$.
+
+Let $\alpha_i$ be the root coordinate of the positive unit Perron vector of $H_i$. Then $\beta\le r_i<R$ and
+\[
+ \inv\le\frac{K}{\alpha_1\alpha_2},\qquad K=1\ \ (v=0),\qquad K=R/2\ \ (v=1). \tag{1}
+\]
+For the edge take the equal sum of the two unit vectors in the Rayleigh quotient. For the vertex compress to the two vectors and the center coordinate, giving $R(R-\beta)\ge\alpha_1^2+\alpha_2^2$.
+\newpage
+
+\hd{2. How much branching can a component afford?}
+In one component suppress subscripts. Normalize the Perron vector $x$ by $x_w=\max x=1$. Let $Q$ be the path from $w$ to $a$ with $D$ edges. Of the $m$ vertices outside $Q$, let $b$ count those not adjacent to $w$. Thus $|H|=D+1+m$ and $\deg_H(w)=m-b+\mathbf1_{D>0}\ge r$.
+
+\panel{\lead{Branch bound.} If $r=t_r+t_r^{-1}>2$, with $t_r>1$, then
+\[
+                 m-1-t_r^2\ \ge\ (1-t_r^{-1})b. \tag{2}
+\]
+In particular (2) remains valid with $t_r$ replaced by any $t\in(1,t_r]$.}
+
+\lead{Proof.} Orient the tree away from $w$. Put $q=1/t_r$. Give the path vertices weights $y_j=q^j$ in order from $w$, and all other vertices weight $1/r$. Temporarily move each off-path child $c$ from its parent $p$ to $w$, making all $m$ vertices leaves. Denote the resulting adjacency matrix by $A_0$ and the original by $A$. The change in $y^\top A x$ per moved edge is
+\[
+ (1-y_p)x_c+(1-x_p)/r\ \ge\ (1-y_p x_p)/r\ \ge\ (1-q)/r
+\]
+when $p\ne w$, since $rx_c\ge x_p$ and $1/r<q$. The change is zero for $p=w$. Since $Ax=rx$, summing gives
+\[
+ b(1-q)/r \le x^\top(A_0-rI)y \le m/r+q-r.
+\]
+Indeed the internal path and leaf terms vanish, and truncating the geometric sequence at $a$ loses $q^{D+1}x_a$, also when $D=0$. Multiply by $r$ and use $r^2-rq=1+t_r^2$. \hfill$\square$
+
+\lead{Example.} With $m=5$ and $t\ge1.9$, the available deficit is at most $4-1.9^2=0.39$. Even one indirect attachment costs at least $1-1/1.9>0.47$. Hence all five off-path vertices must be leaves at $w$.
+
+\lead{Mass bound.} For $r>0$, the squared mass off the path satisfies
+\[
+ \sum_{c\notin Q}x_c^2\le M(m,b,r):=\min\{m,\,[m+(r+1)b]/r^2\}. \tag{3}
+\]
+In fact $r\sum x_c^2=\sum x_c x_{p(c)}+\sum_{p(c)\notin Q}x_c x_{p(c)}$, with all sums over off-path children. The last sum is at most $b$. Multiplying the first sum by $r$ and expanding $rx_c$ gives at most $m+b$, since children of off-path vertices number at most $b$.
+
+\lead{Transfer.} Take any $L\ge\max(2,r)$ and put $P_{-1}=0$, $P_0=1$, $P_{j+1}=LP_j-P_{j-1}$ and $S_d=\sum_{j=0}^dP_j^2$. Along the path starting at $a$, the $j$th coordinate is at most $P_j x_a$ by the recurrence with nonpositive forcing [2, Lemma 6.4]. Explicitly each subtracted term at step $i$ is propagated with nonnegative multiplier $P_{j-i}$. In particular $P_Dx_a\ge1$. Hence
+\[
+ \alpha^{-2}=\|x\|^2/x_a^2\le S_D+M P_D^2. \tag{4}
+\]
+Here $M=m$ always suffices. If $L\ge T+1/T$ for $T>1$, then $P_{j+1}/P_j\ge T$ by induction, so $S_D/P_D^2\le\min(D+1,T^2/(T^2-1))$. Also $P_j^2-P_{j-1}P_{j+1}=1$, so for fixed $s=D_1+D_2$ the product $P_{D_1}P_{D_2}$ is largest at the most even split.
+\newpage
+
+\hd{3. The finite proof for orders 21 through 199}
+For each $n$, the accompanying \texttt{verify.py} first certifies a strict upper bound $U$ on the gap of one double comet, using two rational test points a distance $U$ apart with respectively two and zero eigenvalues above them. Thus a minimizing tree satisfies $g<U$. The choice of comparator need not be optimal.
+
+\lead{Small $\beta$.} If $\beta\le2$, use $L=2+U$. For component order $h$, (4) is at most $S_{h-1}$, since $P_j$ increases. Padding orders to sum to $n$, the program checks
+\[
+ U^2(L/2)^2 S_{h-1} S_{n-h-1}<1\qquad(1\le h<n).
+\]
+This contradicts (1). Hence $\beta=t+1/t$ for $t>1$.
+
+\lead{Interval test.} Order the components by $m_1\le m_2$. Set $m=m_1$, $e=m_2-m+z$, $a=n-2m-2$, so $s=D_1+D_2=a-e-v$. By (2), $3\le m\le(n-2)/2$ and $1<t\le\sqrt{m-1}$. Bisect this last range into intervals $[l,h]$, discarding intervals as soon as they fail the necessary tests below. Take
+\[
+ r_0\le l+1/l,\quad L\ge h+1/h+U,\qquad
+ B_j=\min\left(j,\left\lfloor\frac{j-1-l^2}{1-1/l}\right\rfloor\right)
+\]
+with $B_j=j$ at $l=1$. Thus $b_1\le B_m$, $b_2\le B_{m+e}$ by (2). Write $X=M(m,B_m,r_0)$, $Y=M(m+e,B_{m+e},r_0)$, valid upper bounds by monotonicity. Set $K_0=1$ for the edge and $L/2$ for the vertex. With $Z_s=\min(s+1,h^2/(h^2-1))$, (1), (4) and the arithmetic--geometric mean require
+\[
+ 1\le U K_0 P_{\lfloor s/2\rfloor}P_{\lceil s/2\rceil}
+                   \bigl(Z_s+(X+Y)/2\bigr). \tag{5}
+\]
+Indeed, (4) gives $1/\alpha_i\le P_{D_i}\sqrt{Z_s+M_i}$, since $L\ge h+1/h$. Bound the product of the square roots by $Z_s+(X+Y)/2$. An upper bound below one therefore rules out the entire case.
+
+All path quantities here use $L$. A first coarse test uses $s\le a$, $Z_s\le a+1$, $X,Y\le n$ and $K_0\le L/2$. For $e\ge1$ one may test all such $e$ at once with $s=a-1-v$ and $Y=n$. If $e=0$ and $B_m=0$, the tree is already a balanced double comet. Negative distances are omitted.
+
+At width at most $1/256$, loop over both centers, every feasible $e$, and all splits $D+E=s$. For each surviving (5) require also
+\[
+ 1\le U^2 K_0^2(S_D+XP_D^2)(S_E+YP_E^2). \tag{6}
+\]
+For each key $(m,e,v,D,E)$ take the componentwise maxima of the two branching allowances and the hull of all retained radius bounds $[r_0,L]$, only enlarging the search.
+
+\lead{Rounding.} The program uses integers scaled by $2^{40}$. It rounds $r_0$ down and $L,X,Y,Z_s$ up. The floor in $B_j$ is exact. For upper bounds on $P_j$ use $\Delta_0=1$, $\Delta_{j+1}=\Delta_j+(L-2)P_j$, $P_{j+1}=P_j+\Delta_{j+1}$, rounding products up. This avoids subtracting two upper bounds. The comparator uses denominator $2^{448}$ and is compared by cross multiplication.
+
+\lead{Choice of trial points.} For $3\le k\le\lfloor(n-3)/2\rfloor$ maximize $(k-1)^{n-2k-2}$, motivated by (8). Center a trial interval near $k/\sqrt{k-1}$ and test the inertia at both ends as described in Section 4. The selected $k$ in the transcript is a witness for $U$ only.
+\newpage
+
+\hd{4. Checking the remaining trees}
+\lead{Exhaustion.} For a surviving key take $z=0$ in the edge case and $0\le z\le e$ in the vertex case. The actual off-path counts are $m$ and $m+e-z$. For each component enumerate every allowed $b$, also using $m_i-b+\mathbf1_{D_i>0}\ge r_0$.
+
+Start with its marked path and $m_i-b$ leaves at $w$. Add $b$ leaves one at a time anywhere except directly at $w$. Every possibility occurs by inserting parents before children. The routine \texttt{marked} stores the forests hanging from the successive path vertices, with sorted tuples of children. Only after construction does \texttt{shapes} forget the marking and root at $a_i$. Radius tests discard components outside the retained bounds, with endpoints widened by $2^{-64}$.
+
+For each pair let $J$ be the two trees joined at their roots by an edge, or by a path of length two for a vertex center. The latter omits all unused branches. If $e=b_1=b_2=0$ the tree has the desired form. Otherwise the program certifies
+\[
+                    \rho(J)>\min(r_1,r_2)+U. \tag{7}
+\]
+This is enough since $R\ge\rho(J)$ by interlacing and $\beta\le\min(r_1,r_2)$. No information about the shapes of the omitted branches is needed.
+
+\lead{Exact comparisons.} To count adjacency eigenvalues above $x/q$ eliminate leaves in $xI-qA$. The pivot at a vertex is $x-\sum q^2/p_c$ over child pivots $p_c$. Inertia counts the negative pivots. The code uses integer numerator--denominator pairs and aborts on a zero pivot. Starting at $a/b=x/1$, each child $g_c/h_c$ updates the pivot to $(a g_c-q^2 b h_c)/(b g_c)$, with the sign taken from both factors. For (7) it bisects to upper bounds on both radii with $q=2^{64}$, rounds the smaller bound plus $U$ upward to an odd grid numerator and requires a negative pivot in the joined tree.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Order & Retained keys & Joined-tree tests\\\midrule
+21--23 & 286 & 50,525\\
+24--27 & 327 & 2,727\\
+28--43 & 847 & 1,239\\
+44--199 & 0 & 0\\\midrule
+Total & 1,460 & 54,491\\\bottomrule
+\end{tabular}
+\end{center}
+All tests pass. Counts include repeated isomorphism types. This proves the missing range.
+
+\lead{Orders 2 through 20.} The separate \texttt{small.py} checks [1] from scratch. Every tree has a centroid with branch sizes at most $n/2$ (move toward a larger branch until none exists). Enumerate unordered forests of total size $n-1$ with this cap by recursively listing branches in decreasing size and within each size by nondecreasing index. Attach a common root. Compare with all rootings of the candidate from [1], using $k=0,2,3,4$ on the respective ranges $2$--$8$, $9$--$11$, $12$--$15$, $16$--$20$. For every other rooted tree the program exhibits points $x,x+U$ with exactly one eigenvalue above $x$ and at least one above $x+U$, where $U$ bounds the candidate gap by bisection. The starting bounds $\pm6$ follow from $\rho^2\le n-1$ by bipartite symmetry and the trace of $A^2$.
+\newpage
+\hd{5. A direct argument for $n\ge200$}
+This range is [2, Theorem 1.2]. We give an alternative derivation using (2) and (3), so that the finite proof and the large-order proof share the same estimates.
+
+\lead{Comparator [2, Theorem 3.1].} For $k\ge3$, $A=n-2k-2\ge0$,
+\[
+                 g(C(k,A+2))\le(k-1)^{-A/2}. \tag{8}
+\]
+Here is the harmonic trial-vector proof for clarity. If $A=0$, the two positive roots solve $x-k/x=\pm1$ and differ by one. Suppose $A\ge1$. Write $p=\sqrt{k-1}$, $\Lambda=p+p^{-1}$ and let $R_c$ be the comet radius. Then
+\[
+                         \Lambda\le R_c\le\sqrt{k+2}.
+\]
+For the lower bound give the hubs value one, the leaves $1/\Lambda$ and path vertex $i$ the larger of $p^{-i},p^{-(A+1-i)}$ for $0\le i\le A+1$. The adjacency action dominates $\Lambda$ times this vector by the geometric recurrence and $\Lambda-k/\Lambda=1/p$. For the upper bound use hubs one, leaves $1/\sqrt{k+2}$ and all internal vertices $2/\sqrt{k+2}$. The reverse comparison follows immediately. Both comparisons follow by pairing with the positive Perron vector.
+
+Eliminate the leaves and internal path from $R_c I-A_{\rm adj}$. The resulting two-by-two matrix has row sums zero by reflection symmetry of the Perron vector. Its off-diagonal entry is $-1/P_A(R_c)$ by the endpoint cofactor of the internal path. Extend the two hub values $(1,-1)$ by solving the eliminated equations. This vector is antisymmetric and hence orthogonal to the Perron vector. Its quadratic form for $R_c I-A_{\rm adj}$ equals $4/P_A(R_c)$ and its squared norm is at least $2+2k/R_c^2$. Thus
+\[
+ g(C(k,A+2))\le \frac{1+1/(k+1)}{P_A(R_c)}
+ \le\frac{1+1/(k+1)}{p^A(1+p^{-2})}\le p^{-A},
+\]
+using $P_A(\Lambda)=p^A\sum_{i=0}^A p^{-2i}$ and monotonicity.
+
+\lead{Excluding $\beta\le4+1/4$.} For a minimizer, (8) with $k=25$ gives $g\le24^{-(n-52)/2}$. Write $t=1$ if $\beta\le2$, otherwise $t+t^{-1}=\beta$, $t>1$. Set $u=\max(3,t)$, and choose $T\ge u$ with $T+T^{-1}=u+u^{-1}+g=:L\ge R$. Then $T-u\le9g/8$ by differentiation, so $(T/u)^n\le\exp(3ng/8)<1.01$ for $n\ge200$.
+
+With $s=D_1+D_2$, put $W=(1-T^{-2})^{-1}$. We have $P_j(L)\le WT^j$, $S_j\le WP_j^2$ and $K\le T^v$. Thus (1) and (4) give
+\[
+ \inv\le 1.01\,u^{s+v} W^2\bigl(W+(M_1+M_2)/2\bigr)
+ < n u^{s+v}, \tag{9}
+\]
+where $M_i$ bound the masses as in (3), with $M_i\le m_i$ and $W\le9/8$. For $t\le3$ this gives $\inv<n3^n$. For $3<t\le4$ we have $s+v\le n-4-2t^2$ by (2). The function $(n-4-2t^2)\log t$ increases on $[3,4]$, giving $\inv<n4^{n-36}$. Both bounds are below $24^{(n-52)/2}$ at $n=200$ and remain so by successive ratios, a contradiction. Indeed $200\cdot 3^{200}<200\cdot 4^{164}<24^{74}$, and $4(201/200)<\sqrt{24}$.
+
+\hd{6. Forcing the two equal leaf clusters}
+Now $t>4$. Define
+\[
+ p=\lceil t^2\rceil+1,\qquad h=p-1-t^2\in[0,1),\qquad
+ E=m_1+m_2+z-2p,\qquad A=n-2p-2.
+\]
+By (2), $m_i\ge p$, hence $E\ge0$ and $s+v=A-E$. Put $h_i=m_i-1-t^2$.
+\newpage
+Since $b_i\le h_i/(1-1/t)$, for the mass in (3) we may use
+\[
+ M_i\le \frac{1+t^2}{\beta^2}
+    +\frac{1+(\beta+1)/(1-1/t)}{\beta^2}\,h_i
+ \le 1+\frac{h_i}{2}.
+\]
+Indeed $r_i\ge\beta>4$ and $1/(1-1/t)<4/3$, so the coefficient is at most $(1+4(\beta+1)/3)/\beta^2\le1/2$. As $h_1+h_2=2h+E-z<2+E$, (9) with $W\le16/15$ gives
+\[
+ \inv\le1.01\,t^{A-E}\left(\frac{16}{15}\right)^2
+      \left(\frac{16}{15}+\frac32+\frac{E}{4}\right)
+ < (3+0.3 E)t^{A-E}. \tag{10}
+\]
+
+\lead{No excess vertices.} With $k=p$ in (8), minimality implies $\inv\ge(p-1)^{A/2}\ge t^A$. For $E\ge1$ this contradicts (10) because $4^E>3+0.3E$. Hence $E=0$, so $m_1=m_2=p$ and $z=0$.
+
+\lead{No indirect attachments.} If either $b_i>0$, then $h\ge1-1/t>3/4$ by (2), while (10) gives $\inv<3t^A$. Two adjacent choices of the comparator parameter suffice.
+
+If $A\ge4t^2$, comparison at $k=p$ and Bernoulli's inequality give
+\[
+ \frac{\inv}{t^A}\ge(1+h/t^2)^{A/2}
+       \ge (1+3/(4t^2))^{2t^2}\ge (1+3/4)^2>3 .
+\]
+If $A<4t^2$, use $k=p-1$ instead. Since $p-2>t^2-1/4$,
+\[
+ \frac{\inv}{t^A}\ge(p-2)\left(\frac{p-2}{t^2}\right)^{A/2}
+ \ge (t^2-1/4)(1-1/(4t^2))^{2t^2}\ge (t^2-1/4)/2>3 .
+\]
+Both alternatives contradict (10). Therefore $b_1=b_2=0$. Each rooted component consists of its path and exactly $p$ leaves at the far end. Joining the paths gives the asserted double comet. \hfill$\square$
+
+\hd{7. Numerical and probabilistic applications}
+\lead{Eigenvector centrality.} Reflection forces equal hub coordinates in the positive unit Perron vector $x$. For $C(10,40)$, integer inertia tests give $6.49897350318\cdot10^{-19}<g<6.49897350319\cdot10^{-19}$. In one binary64 run of NumPy 2.3.5 (\texttt{eigh}), the two leading eigenvalues rounded to a tie. The returned top vector had absolute hub coordinates $0.703$ and $2.1\cdot10^{-10}$ despite residual norm $3.2\cdot10^{-15}$ or less. In such a cluster, a small residual alone gives little assurance about the ranking.
+
+Projecting the sum of the two hub basis vectors onto the leading two-dimensional eigenspace and normalizing restored equal hub scores to within $10^{-15}$ in this run. In exact arithmetic this recovers $x$ because the second mode is odd under reflection. Indeed, collapsing each set of leaves to its normalized sum gives a symmetric tridiagonal matrix with positive off-diagonals. Its second eigenvector has one sign change by Sturm oscillation, and all omitted modes have eigenvalue zero. The projection leaves the gap unresolved.
+
+\lead{Relaxation.} For the continuous-time Perron chain [2], $D=\operatorname{diag}(x)$ gives the generator $D^{-1}A_{\rm adj}D-RI$. It has zero row sums, stationary weights $x_i^2$ and eigenvalues $\lambda_i-R$. Thus the longest relaxation time is $1/g$, about $1.54\cdot10^{18}$ for this example. Our theorem maximizes this time among trees of fixed order under these rates. Normalizing the jump rate to one changes the time to $R/g$.
+
+\hd{References and verification}
+{\small
+[1] I. Jovovi\'c, T. Koledin and Z. Stani\'c, Trees with small spectral gap, \emph{Ars Math. Contemp.} \textbf{14} (2018), 197--207. \href{https://doi.org/10.26493/1855-3974.992.68d}{doi:10.26493/1855-3974.992.68d}.
+
+[2] D. Cai, Z. Chen and X.-D. Zhang, A finite threshold for the double-comet conjecture, \href{https://arxiv.org/abs/2610.02913v1}{arXiv:2610.02913v1} (2026). \href{https://doi.org/10.48550/arXiv.2610.02913}{doi:10.48550/arXiv.2610.02913}.
+
+Run \texttt{python3 -I verify.py} and \texttt{python3 -I small.py} with Python 3.9 or later. The archive includes transcripts, checksums and \texttt{benchmark.py} for Section 7. This AI-assisted draft and its code await independent review.}
+\end{document}

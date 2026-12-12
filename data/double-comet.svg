@@ -1,0 +1,75 @@
+<svg width="960" height="330" viewBox="0 0 960 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+<title id="t">A symmetric 60-vertex graph with a nearly repeated leading eigenvalue</title>
+<desc id="d">Ten leaves at each end of a path of forty vertices. One double precision solve reported a tie, and projection recovered matching hub scores.</desc>
+<rect width="960" height="330" rx="16" fill="#f3f8f7"/>
+<g font-family="Arial, sans-serif" fill="#134958">
+<text x="36" y="39" font-size="20" font-weight="bold">A 60-vertex test for eigenvector centrality</text>
+<text x="924" y="39" font-size="16" text-anchor="end">C(10, 40)</text>
+<path d="M122 139 H838" stroke="#396870" stroke-width="2"/>
+<circle cx="140.36" cy="139" r="4.8" fill="#134958"/>
+<circle cx="158.72" cy="139" r="4.8" fill="#134958"/>
+<circle cx="177.08" cy="139" r="4.8" fill="#134958"/>
+<circle cx="195.44" cy="139" r="4.8" fill="#134958"/>
+<circle cx="213.79" cy="139" r="4.8" fill="#134958"/>
+<circle cx="232.15" cy="139" r="4.8" fill="#134958"/>
+<circle cx="250.51" cy="139" r="4.8" fill="#134958"/>
+<circle cx="268.87" cy="139" r="4.8" fill="#134958"/>
+<circle cx="287.23" cy="139" r="4.8" fill="#134958"/>
+<circle cx="305.59" cy="139" r="4.8" fill="#134958"/>
+<circle cx="323.95" cy="139" r="4.8" fill="#134958"/>
+<circle cx="342.31" cy="139" r="4.8" fill="#134958"/>
+<circle cx="360.67" cy="139" r="4.8" fill="#134958"/>
+<circle cx="379.03" cy="139" r="4.8" fill="#134958"/>
+<circle cx="397.38" cy="139" r="4.8" fill="#134958"/>
+<circle cx="415.74" cy="139" r="4.8" fill="#134958"/>
+<circle cx="434.10" cy="139" r="4.8" fill="#134958"/>
+<circle cx="452.46" cy="139" r="4.8" fill="#134958"/>
+<circle cx="470.82" cy="139" r="4.8" fill="#134958"/>
+<circle cx="489.18" cy="139" r="4.8" fill="#134958"/>
+<circle cx="507.54" cy="139" r="4.8" fill="#134958"/>
+<circle cx="525.90" cy="139" r="4.8" fill="#134958"/>
+<circle cx="544.26" cy="139" r="4.8" fill="#134958"/>
+<circle cx="562.62" cy="139" r="4.8" fill="#134958"/>
+<circle cx="580.97" cy="139" r="4.8" fill="#134958"/>
+<circle cx="599.33" cy="139" r="4.8" fill="#134958"/>
+<circle cx="617.69" cy="139" r="4.8" fill="#134958"/>
+<circle cx="636.05" cy="139" r="4.8" fill="#134958"/>
+<circle cx="654.41" cy="139" r="4.8" fill="#134958"/>
+<circle cx="672.77" cy="139" r="4.8" fill="#134958"/>
+<circle cx="691.13" cy="139" r="4.8" fill="#134958"/>
+<circle cx="709.49" cy="139" r="4.8" fill="#134958"/>
+<circle cx="727.85" cy="139" r="4.8" fill="#134958"/>
+<circle cx="746.21" cy="139" r="4.8" fill="#134958"/>
+<circle cx="764.56" cy="139" r="4.8" fill="#134958"/>
+<circle cx="782.92" cy="139" r="4.8" fill="#134958"/>
+<circle cx="801.28" cy="139" r="4.8" fill="#134958"/>
+<circle cx="819.64" cy="139" r="4.8" fill="#134958"/>
+<path d="M122 139 L146.49 79.87" stroke="#396870" stroke-width="2"/><circle cx="146.49" cy="79.87" r="5.4" fill="#134958"/>
+<path d="M122 139 L119.21 75.06" stroke="#396870" stroke-width="2"/><circle cx="119.21" cy="75.06" r="5.4" fill="#134958"/>
+<path d="M122 139 L92.45 82.23" stroke="#396870" stroke-width="2"/><circle cx="92.45" cy="82.23" r="5.4" fill="#134958"/>
+<path d="M122 139 L71.23 100.04" stroke="#396870" stroke-width="2"/><circle cx="71.23" cy="100.04" r="5.4" fill="#134958"/>
+<path d="M122 139 L59.52 125.15" stroke="#396870" stroke-width="2"/><circle cx="59.52" cy="125.15" r="5.4" fill="#134958"/>
+<path d="M122 139 L59.52 152.85" stroke="#396870" stroke-width="2"/><circle cx="59.52" cy="152.85" r="5.4" fill="#134958"/>
+<path d="M122 139 L71.23 177.96" stroke="#396870" stroke-width="2"/><circle cx="71.23" cy="177.96" r="5.4" fill="#134958"/>
+<path d="M122 139 L92.45 195.77" stroke="#396870" stroke-width="2"/><circle cx="92.45" cy="195.77" r="5.4" fill="#134958"/>
+<path d="M122 139 L119.21 202.94" stroke="#396870" stroke-width="2"/><circle cx="119.21" cy="202.94" r="5.4" fill="#134958"/>
+<path d="M122 139 L146.49 198.13" stroke="#396870" stroke-width="2"/><circle cx="146.49" cy="198.13" r="5.4" fill="#134958"/>
+<circle cx="122" cy="139" r="9" fill="#b14d2e"/>
+<path d="M838 139 L813.51 79.87" stroke="#396870" stroke-width="2"/><circle cx="813.51" cy="79.87" r="5.4" fill="#134958"/>
+<path d="M838 139 L840.79 75.06" stroke="#396870" stroke-width="2"/><circle cx="840.79" cy="75.06" r="5.4" fill="#134958"/>
+<path d="M838 139 L867.55 82.23" stroke="#396870" stroke-width="2"/><circle cx="867.55" cy="82.23" r="5.4" fill="#134958"/>
+<path d="M838 139 L888.77 100.04" stroke="#396870" stroke-width="2"/><circle cx="888.77" cy="100.04" r="5.4" fill="#134958"/>
+<path d="M838 139 L900.48 125.15" stroke="#396870" stroke-width="2"/><circle cx="900.48" cy="125.15" r="5.4" fill="#134958"/>
+<path d="M838 139 L900.48 152.85" stroke="#396870" stroke-width="2"/><circle cx="900.48" cy="152.85" r="5.4" fill="#134958"/>
+<path d="M838 139 L888.77 177.96" stroke="#396870" stroke-width="2"/><circle cx="888.77" cy="177.96" r="5.4" fill="#134958"/>
+<path d="M838 139 L867.55 195.77" stroke="#396870" stroke-width="2"/><circle cx="867.55" cy="195.77" r="5.4" fill="#134958"/>
+<path d="M838 139 L840.79 202.94" stroke="#396870" stroke-width="2"/><circle cx="840.79" cy="202.94" r="5.4" fill="#134958"/>
+<path d="M838 139 L813.51 198.13" stroke="#396870" stroke-width="2"/><circle cx="813.51" cy="198.13" r="5.4" fill="#134958"/>
+<circle cx="838" cy="139" r="9" fill="#b14d2e"/>
+<text x="480" y="104" text-anchor="middle" font-size="16">40 path vertices · 10 leaves per hub</text>
+<text x="480" y="184" text-anchor="middle" font-size="16">Reflection forces equal centrality at the two hubs</text>
+<path d="M36 229 H924" stroke="#bed6d4"/>
+<text x="36" y="261" font-size="16">Certified gap (rounded)</text><text x="36" y="301" font-weight="bold" font-size="27">6.499 × 10⁻¹⁹</text>
+<text x="350" y="261" font-size="16">NumPy binary64 gap</text><text x="350" y="301" font-weight="bold" font-size="27">0</text>
+<text x="650" y="261" font-size="16">Hub imbalance after projection</text><text x="650" y="301" font-weight="bold" font-size="27">6.14 × 10⁻¹⁶</text>
+</g></svg>
