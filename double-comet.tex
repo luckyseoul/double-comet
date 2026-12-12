@@ -25,7 +25,7 @@
 Nicholas Perry \quad \href{https://orcid.org/0009-0006-4412-4445}{\small ORCID 0009-0006-4412-4445}
 \hfill {\small Independent researcher, Council Bluffs, Iowa}
 
-For a tree $T$ on $n\ge2$ vertices let $R=\lambda_1(T)$ and $\beta=\lambda_2(T)$ be its two largest adjacency eigenvalues, counted with multiplicity. Write $g=R-\beta$. Attach $k$ leaves to each end of a path on $\ell\ge2$ vertices to form $C(k,\ell)$, a balanced double comet.
+For a tree $T$ on $n\ge2$ vertices let $R=\lambda_1(T)$ and $\beta=\lambda_2(T)$ be its two largest adjacency eigenvalues, counted with multiplicity. Write $g=R-\beta$. Attach $k\ge0$ leaves to each end of a path on $\ell\ge2$ vertices to form $C(k,\ell)$, a balanced double comet; $C(0,n)$ is the path $P_n$.
 \panel{\lead{Theorem.} For every $n\ge2$, every tree minimizing $g$ among trees on $n$ vertices is a $C(k,n-2k)$.}
 \begin{center}
 \begin{tikzpicture}[x=.74cm,y=.74cm,ink,line width=.9pt]
@@ -38,12 +38,12 @@ For a tree $T$ on $n\ge2$ vertices let $R=\lambda_1(T)$ and $\beta=\lambda_2(T)$
 \node[font=\small] at (5,-.72){$C(5,11)$ on 21 vertices};
 \end{tikzpicture}
 \end{center}
-Jovovi\'c, Koledin and Stani\'c [1, Conjecture 2.1] asked whether some double comet always minimizes the gap. They checked $n\le20$. Cai, Chen and Zhang [2, Theorem 1.2] proved the stronger assertion above for $n\ge200$. Our contribution is the missing interval $21\le n\le199$. Uniqueness of the optimal $k$ is a separate question.
+Jovovi\'c, Koledin and Stani\'c [1, Conjecture 2.1] conjectured that some double comet always minimizes the gap. They checked $n\le20$. Cai, Chen and Zhang [2, Theorem 1.2] proved the stronger assertion above for $n\ge200$. Our contribution is the missing interval $21\le n\le199$. Uniqueness of the optimal $k$ is a separate question.
 
 The key is to charge every off-path vertex that is not adjacent to a Perron maximum against a single real-valued bound. This permits a finite proof using integer arithmetic. For completeness we also give a separate check below 21 and a short derivation for $n\ge200$.
 
 \hd{1. Two rooted components}
-We recall the spectral-center argument of [2, Lemmas 6.1--6.2]. Assume $n\ge21$, so $\beta\ge0$ by interlacing on two nonadjacent vertices. There are two possibilities.
+We recall the spectral-center argument of [2, Lemmas 6.1--6.2]. Assume $n\ge21$. Then $\beta\ge0$, as for every tree on at least three vertices, by interlacing on two nonadjacent vertices. There are two possibilities.
 
 \lead{Edge center ($v=0$).} Cutting an edge gives two components $H_1,H_2$ rooted at the cut endpoints $a_i$, each with spectral radius $r_i>\beta$.
 
@@ -221,7 +221,7 @@ If $A<4t^2$, use $k=p-1$ instead. Since $p-2>t^2-1/4$,
 Both alternatives contradict (10). Therefore $b_1=b_2=0$. Each rooted component consists of its path and exactly $p$ leaves at the far end. Joining the paths gives the asserted double comet. \hfill$\square$
 
 \hd{7. Numerical and probabilistic applications}
-\lead{Eigenvector centrality.} Reflection forces equal hub coordinates in the positive unit Perron vector $x$. For $C(10,40)$, integer inertia tests give $6.49897350318\cdot10^{-19}<g<6.49897350319\cdot10^{-19}$. In one binary64 run of NumPy 2.3.5 (\texttt{eigh}), the two leading eigenvalues rounded to a tie. The returned top vector had absolute hub coordinates $0.703$ and $2.1\cdot10^{-10}$ despite residual norm $3.2\cdot10^{-15}$ or less. In such a cluster, a small residual alone gives little assurance about the ranking.
+\lead{Eigenvector centrality.} Reflection forces equal hub coordinates in the positive unit Perron vector $x$. For $C(10,40)$, integer inertia tests give $6.49897350318\cdot10^{-19}<g<6.49897350319\cdot10^{-19}$. In one binary64 run of NumPy 2.3.5 (\texttt{eigh}), the two leading eigenvalues rounded to a tie. The returned top vector had absolute hub coordinates $0.703$ and $2.1\cdot10^{-10}$ despite residual norm $3.2\cdot10^{-15}$ or less. These figures depend on the machine and its linear-algebra library, but the tie recurs. In such a cluster, a small residual alone gives little assurance about the ranking.
 
 Projecting the sum of the two hub basis vectors onto the leading two-dimensional eigenspace and normalizing restored equal hub scores to within $10^{-15}$ in this run. In exact arithmetic this recovers $x$ because the second mode is odd under reflection. Indeed, collapsing each set of leaves to its normalized sum gives a symmetric tridiagonal matrix with positive off-diagonals. Its second eigenvector has one sign change by Sturm oscillation, and all omitted modes have eigenvalue zero. The projection leaves the gap unresolved.
 

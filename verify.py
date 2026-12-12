@@ -86,7 +86,9 @@ def scan(n, u):
             def budget(M):
                 if lo == F:
                     return M
-                return min(M, ((M-1)*F*F-lo*lo)*lo//(F*F*(lo-F)))
+                # Clamp at 0: a negative value only arises where lo*lo > (M-1)*F*F,
+                # which no tree reaches; 0 keeps mass() conservative there.
+                return max(0, min(M, ((M-1)*F*F-lo*lo)*lo//(F*F*(lo-F))))
 
             def mass(M, c):
                 return min(M*F, ceil(F*F*(M*F+(r+F)*c), r*r))
