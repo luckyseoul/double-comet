@@ -1,14 +1,55 @@
 # The double-comet conjecture for trees
 
-[Read the paper](double-comet.pdf) · [LaTeX](double-comet.tex) · [Exact certificates](data/certificates.csv) · [Benchmark](benchmark.py)
+[Read the research draft](double-comet.pdf) · [See the winning shapes](uniqueness/winners.csv) · [Run the benchmark](benchmark.py) · [LaTeX source](double-comet.tex)
 
-![The balanced double comet C(10,40) and a binary64 example](data/double-comet.svg)
+Take 21 dots and 20 links. Connect all the dots without making a loop. Mathematicians call the result a **tree**. Which arrangement makes its two largest eigenvalues as close as possible?
 
-A balanced double comet C(k, ℓ) has a path on ℓ vertices and k leaves at each end. The draft argues that **every tree minimizing the difference between the two largest adjacency eigenvalues at fixed order has this shape**. The contribution is the range 21–199. Jovović, Koledin and Stanić checked 2–20. Cai, Chen and Zhang proved the case of at least 200 vertices. We include checks or arguments for both outer ranges. Independent review is pending.
+**Put five leaves at each end of an 11-dot path.** The gap between those two numbers shrinks to about **1/44 of the gap for a straight path**.
 
-## Try the 60-vertex example
+![Three trees with 21 vertices. The star has gap 4.472136, the path 0.060657 and the balanced double comet 0.001373.](visuals/shapes.svg)
 
-The two arguments to --case are total order n and leaves per hub k. The default backend uses only the Python standard library. Omitting the case runs all six examples. Output is CSV.
+The two orange dots are the **hubs**. Each has the same number of extra dots, called **leaves**, attached to it. That symmetry gives the shape its name, a **balanced double comet**.
+
+## What do those numbers mean?
+
+Give each dot a score, which can be positive or negative. In one round, every dot replaces its score with the sum of its neighbors’ scores, all at once.
+
+Some patterns come back exactly the same except that every score has been multiplied by the same number. That multiplier is an **eigenvalue**. The difference between the two largest multipliers is the **adjacency spectral gap**.
+
+![In the two leading patterns, the scores on the 11-dot path are strong at the ends and weak near the middle. The multipliers are 2.50068351 and 2.49931018.](visuals/modes.svg)
+
+Read each plot from the left hub to the right hub. In the first pattern the hubs agree. In the second they have opposite signs. Scores get so small near the middle that changing the sign on one side barely affects the multiplier. That helps explain the near tie.
+
+## What the paper adds
+
+Jovović, Koledin and Stanić [1] asked whether a balanced double comet always achieves the smallest gap. They checked trees with up to 20 vertices. Cai, Chen and Zhang [2] proved that **every** minimizing tree has this shape from 200 vertices onward.
+
+**The [draft](double-comet.pdf) addresses the missing 21–199 vertices.** Its argument combines inequalities with exact computation to rule out every other shape in that range. Independent review is pending.
+
+## How many leaves should you use?
+
+With a fixed number of dots, adding a leaf to each end costs two dots from the path. The best trade-off changes in steps. For the smallest trees, the path itself wins. We count that as zero added leaves.
+
+![Staircase of winning leaf counts per hub, rising from zero at 2 through 8 vertices to 5 at 21, 14 at 100, 23 at 179 and 25 at 200.](visuals/leaves.svg)
+
+A [separate check](uniqueness/README.md) compared **9,803 distinct balanced double comets** across all 199 sizes from 2 through 200. Each size had exactly one winning shape, ignoring how the dots are named. **Uniqueness beyond 200 remains open in this work.**
+
+The closest race by percentage came at **179 vertices**. A 133-dot path with 23 leaves per end beat a 135-dot path with 22 leaves per end. The runner-up’s gap was just **0.00665%** larger.
+
+## Why it matters for computers
+
+![From 6 to 200 vertices the smallest gap falls from about 0.55 to about 7 times ten to the minus 103. The vertical scale is logarithmic.](visuals/gaps.svg)
+
+At just [60 vertices](data/double-comet.svg), the gap is about **6.5 × 10⁻¹⁹**. In our test, two widely used numerical libraries, NumPy and SciPy, both reported **zero** in standard double precision. The answer can vary with the machine and software.
+
+That makes this family useful for testing numerical software. A computer can even rank one hub far above its identical twin. In the 60-vertex example, using both leading patterns together restored the symmetry, even though the calculation still could not resolve the gap.
+
+## Explore the results
+
+<details>
+<summary><strong>Run the 60-vertex example and compare solvers</strong></summary>
+
+The two arguments to --case are the total number of vertices n and the number of leaves per hub k. The default backend uses only the Python standard library. Omitting the case runs all six examples. Output is CSV.
 
 ~~~sh
 python3 -I benchmark.py --case 60 10
@@ -37,7 +78,7 @@ On one x86-64 machine with Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0, both bi
 | 100 | 14 | 9.43285e−40 | 4.44089e−16 |
 | 198 | 25 | 1.68012e−101 | 2.66454e−15 |
 
-The examples are selected stress cases. The code makes no claim that each k is optimal. See [NumPy 32](data/numpy32.csv), [NumPy 64](data/numpy64.csv), [SciPy 32](data/scipy32.csv) and [SciPy 64](data/scipy64.csv).
+These are selected stress cases. At 198 vertices the benchmark uses 25 leaves per end, while the winning shape uses 24. See [NumPy 32](data/numpy32.csv), [NumPy 64](data/numpy64.csv), [SciPy 32](data/scipy32.csv) and [SciPy 64](data/scipy64.csv).
 
 **Gap certificates.** The script eliminates the leaves and counts sign changes of leading path determinants with arbitrary-precision integers. It bisects for both eigenvalues until the gap interval has relative width below 10⁻¹⁶. The exact CSV records strict lower and upper numerators over a common denominator. Decimal estimates use the midpoint. The tests independently check the interval endpoints using full-tree elimination in verify.py and cross-check 2,400 additional test points.
 
@@ -45,8 +86,12 @@ The examples are selected stress cases. The code makes no claim that each k is o
 
 **Relaxation.** For positive Perron vector x and D = diag(x), the continuous-time Markov generator D⁻¹AD − λ₁I has relaxation time 1/(λ₁ − λ₂). This gives about 1.54e18 time units at 60 vertices. The theorem would identify the slowest tree shape under precisely these rates. A unit-rate process has a different objective, λ₁/(λ₁ − λ₂). The example does not predict packet latency or ordinary network throughput.
 
-## Reproduce the proof
-Run from the extracted directory with Python 3.9 or later. No Python packages, external data, network access or floating-point eigenvalue routines are required.
+</details>
+
+<details>
+<summary><strong>Reproduce the proof calculations, check uniqueness and rebuild the charts</strong></summary>
+
+Run from the repository root with Python 3.9 or later. No Python packages, external data, network access or floating-point eigenvalue routines are required.
 
     sha256sum -c SHA256SUMS
     python3 -I verify.py > rerun-main.txt
@@ -62,6 +107,15 @@ Run from the extracted directory with Python 3.9 or later. No Python packages, e
 * The argument for n at least 200 in Sections 5–6 is analytic.
 
 The exact checks throw an exception if an inequality fails or a zero pivot occurs. Require both a successful exit and the final PASS line. To build the note, run pdflatex twice on double-comet.tex with a standard TeX Live installation.
+
+To reproduce the separate [uniqueness check](uniqueness/README.md) and regenerate the four diagrams from the results, run the commands below. The comparison uses rational bounds. Only the drawings and decimal labels use rounded values.
+
+    python3 -I uniqueness/check.py > rerun-winners.csv
+    cmp uniqueness/winners.csv rerun-winners.csv
+    python3 -I visuals/draw.py
+    sha256sum -c SHA256SUMS
+
+</details>
 
 ## Sources
 

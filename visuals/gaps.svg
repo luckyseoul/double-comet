@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="444" viewBox="0 0 840 444" role="img" aria-labelledby="title desc">
+<title id="title">How small does the winning gap get?</title><desc id="desc">Moving down one gridline divides the gap by 10²⁰.</desc>
+<rect width="840" height="444" rx="18" fill="#f6f9fa"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28.0" y="43.0" fill="#102d3d" font-size="28" font-weight="700" text-anchor="start">How small does the winning gap get?</text>
+<text x="28.0" y="77.0" fill="#445e6b" font-size="19" font-weight="400" text-anchor="start">Moving down one gridline divides the gap by 10²⁰.</text>
+<path d="M90.00 118.00 L798.00 118.00" stroke="#ccdce0" stroke-width="1.5"/>
+<text x="74.0" y="124.0" fill="#445e6b" font-size="18" font-weight="400" text-anchor="end">1</text>
+<path d="M90.00 165.12 L798.00 165.12" stroke="#ccdce0" stroke-width="1.5"/>
+<text x="74.0" y="171.1" fill="#445e6b" font-size="18" font-weight="400" text-anchor="end">10⁻²⁰</text>
+<path d="M90.00 212.23 L798.00 212.23" stroke="#ccdce0" stroke-width="1.5"/>
+<text x="74.0" y="218.2" fill="#445e6b" font-size="18" font-weight="400" text-anchor="end">10⁻⁴⁰</text>
+<path d="M90.00 259.35 L798.00 259.35" stroke="#ccdce0" stroke-width="1.5"/>
+<text x="74.0" y="265.3" fill="#445e6b" font-size="18" font-weight="400" text-anchor="end">10⁻⁶⁰</text>
+<path d="M90.00 306.46 L798.00 306.46" stroke="#ccdce0" stroke-width="1.5"/>
+<text x="74.0" y="312.5" fill="#445e6b" font-size="18" font-weight="400" text-anchor="end">10⁻⁸⁰</text>
+<path d="M90.00 353.58 L798.00 353.58" stroke="#ccdce0" stroke-width="1.5"/>
+<text x="74.0" y="359.6" fill="#445e6b" font-size="18" font-weight="400" text-anchor="end">10⁻¹⁰⁰</text>
+<text x="104.3" y="394.0" fill="#445e6b" font-size="18" font-weight="400" text-anchor="middle">6</text>
+<text x="225.9" y="394.0" fill="#445e6b" font-size="18" font-weight="400" text-anchor="middle">40</text>
+<text x="368.9" y="394.0" fill="#445e6b" font-size="18" font-weight="400" text-anchor="middle">80</text>
+<text x="511.9" y="394.0" fill="#445e6b" font-size="18" font-weight="400" text-anchor="middle">120</text>
+<text x="655.0" y="394.0" fill="#445e6b" font-size="18" font-weight="400" text-anchor="middle">160</text>
+<text x="798.0" y="394.0" fill="#445e6b" font-size="18" font-weight="400" text-anchor="middle">200</text>
+<text x="444.0" y="428.0" fill="#102d3d" font-size="19" font-weight="700" text-anchor="middle">Number of vertices</text>
+<path d="M104.30 118.60 L107.88 118.86 L111.45 119.08 L115.03 119.35 L118.61 119.66 L122.18 119.93 L125.76 120.23 L129.33 120.65 L132.91 121.05 L136.48 121.44 L140.06 121.90 L143.64 122.47 L147.21 123.03 L150.79 123.59 L154.36 124.16 L157.94 124.74 L161.52 125.45 L165.09 126.16 L168.67 126.87 L172.24 127.58 L175.82 128.29 L179.39 129.00 L182.97 129.80 L186.55 130.62 L190.12 131.44 L193.70 132.27 L197.27 133.09 L200.85 133.91 L204.42 134.74 L208.00 135.63 L211.58 136.55 L215.15 137.46 L218.73 138.38 L222.30 139.30 L225.88 140.21 L229.45 141.13 L233.03 142.07 L236.61 143.06 L240.18 144.06 L243.76 145.06 L247.33 146.05 L250.91 147.05 L254.48 148.04 L258.06 149.04 L261.64 150.06 L265.21 151.13 L268.79 152.19 L272.36 153.26 L275.94 154.32 L279.52 155.38 L283.09 156.45 L286.67 157.51 L290.24 158.60 L293.82 159.72 L297.39 160.84 L300.97 161.97 L304.55 163.09 L308.12 164.22 L311.70 165.34 L315.27 166.46 L318.85 167.59 L322.42 168.77 L326.00 169.94 L329.58 171.12 L333.15 172.30 L336.73 173.48 L340.30 174.66 L343.88 175.83 L347.45 177.01 L351.03 178.21 L354.61 179.44 L358.18 180.66 L361.76 181.89 L365.33 183.12 L368.91 184.34 L372.48 185.57 L376.06 186.80 L379.64 188.02 L383.21 189.28 L386.79 190.55 L390.36 191.82 L393.94 193.09 L397.52 194.37 L401.09 195.64 L404.67 196.91 L408.24 198.18 L411.82 199.45 L415.39 200.75 L418.97 202.06 L422.55 203.37 L426.12 204.69 L429.70 206.00 L433.27 207.31 L436.85 208.62 L440.42 209.93 L444.00 211.25 L447.58 212.58 L451.15 213.93 L454.73 215.28 L458.30 216.63 L461.88 217.98 L465.45 219.33 L469.03 220.68 L472.61 222.03 L476.18 223.38 L479.76 224.74 L483.33 226.13 L486.91 227.51 L490.48 228.90 L494.06 230.28 L497.64 231.67 L501.21 233.06 L504.79 234.44 L508.36 235.83 L511.94 237.21 L515.52 238.63 L519.09 240.05 L522.67 241.46 L526.24 242.88 L529.82 244.30 L533.39 245.72 L536.97 247.14 L540.55 248.55 L544.12 249.97 L547.70 251.40 L551.27 252.85 L554.85 254.30 L558.42 255.75 L562.00 257.20 L565.58 258.65 L569.15 260.10 L572.73 261.55 L576.30 263.00 L579.88 264.45 L583.45 265.92 L587.03 267.40 L590.61 268.88 L594.18 270.35 L597.76 271.83 L601.33 273.31 L604.91 274.79 L608.48 276.27 L612.06 277.75 L615.64 279.23 L619.21 280.73 L622.79 282.24 L626.36 283.74 L629.94 285.25 L633.52 286.76 L637.09 288.26 L640.67 289.77 L644.24 291.27 L647.82 292.78 L651.39 294.29 L654.97 295.82 L658.55 297.35 L662.12 298.89 L665.70 300.42 L669.27 301.95 L672.85 303.48 L676.42 305.02 L680.00 306.55 L683.58 308.08 L687.15 309.62 L690.73 311.17 L694.30 312.73 L697.88 314.29 L701.45 315.84 L705.03 317.40 L708.61 318.96 L712.18 320.52 L715.76 322.07 L719.33 323.63 L722.91 325.19 L726.48 326.77 L730.06 328.35 L733.64 329.93 L737.21 331.51 L740.79 333.10 L744.36 334.68 L747.94 336.26 L751.52 337.84 L755.09 339.42 L758.67 341.00 L762.24 342.60 L765.82 344.21 L769.39 345.81 L772.97 347.41 L776.55 349.02 L780.12 350.62 L783.70 352.23 L787.27 353.83 L790.85 355.43 L794.42 357.04 L798.00 358.65" stroke="#ae4121" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<circle cx="297.39" cy="160.84" r="7.00" fill="#ae4121" stroke="#f6f9fa" stroke-width="2"/>
+<text x="313.4" y="139.8" fill="#102d3d" font-size="19" font-weight="700" text-anchor="start">60 vertices</text>
+<circle cx="440.42" cy="209.93" r="7.00" fill="#ae4121" stroke="#f6f9fa" stroke-width="2"/>
+<text x="462.4" y="193.9" fill="#102d3d" font-size="19" font-weight="700" text-anchor="start">100 vertices</text>
+<circle cx="798.00" cy="358.65" r="7.00" fill="#ae4121" stroke="#f6f9fa" stroke-width="2"/>
+<text x="793.0" y="296.7" fill="#102d3d" font-size="19" font-weight="700" text-anchor="end">200 vertices</text>
+</g></svg>
