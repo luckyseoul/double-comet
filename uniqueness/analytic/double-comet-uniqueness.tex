@@ -1,0 +1,179 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,geometry,xcolor,fancyhdr,hyperref,booktabs}
+\geometry{left=.92in,right=.92in,top=.95in,bottom=.92in,headheight=15pt}
+\definecolor{ink}{HTML}{114A59}
+\definecolor{soft}{HTML}{EAF4F4}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Uniqueness of the minimum-gap double comet}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}SPECTRAL GRAPH THEORY\quad / \quad Research note}
+\fancyhead[R]{\small\sffamily\color{ink}26 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Double-comet uniqueness \quad / \quad Draft for independent review}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\linespread{1.055}
+\newcommand{\hd}[1]{\par{\Large\sffamily\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\lead}[1]{\par\textbf{\color{ink}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\smallskip\endgroup}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\gap}{g_n(q)}
+\begin{document}
+{\LARGE\bfseries\color{ink}Uniqueness of the minimum-gap double comet\par}
+For a tree let $R>\beta$ be its two largest adjacency eigenvalues and $g=R-\beta$.
+Write $C(k,\ell)$ for a path on $\ell\ge2$ vertices with $k$ leaves attached to each end.
+\panel{\textbf{Theorem.} For each integer $n\ge200$, exactly one $k$ minimizes
+$g(C(k,n-2k))$ over $0\le k\le\lfloor(n-2)/2\rfloor$. Consequently the minimum-gap tree is unique up to isomorphism, using the structural theorem of Cai, Chen and Zhang [2].}
+The proof first restricts a possible tie to neighbors. The leading approximation need not decide their order. Instead an exact tie forces equal numbers of large conjugates under every field automorphism. Shortening the path by two makes this impossible. We check 17 fixed rational thresholds for smaller leaf counts. No tree census is used.
+
+\hd{1\quad The two endpoint equations}
+Assume $k\ge2$. Throughout put
+\[
+ q=k-1,\quad A=\ell-2=n-2q-4,\quad d=A+1,\quad m=(d+2)/2,
+ \qquad \gap=g(C(q+1,A+2)).
+\]
+Collapse each leaf cluster to its normalized constant vector. The nontrivial block is a path with edge weights $\sqrt k,1,\ldots,1,\sqrt k$ and all omitted eigenvalues are zero. The block has simple spectrum. Its first two eigenvalues are positive by bipartite symmetry and its order $\ell+2\ge4$. By oscillation for a Jacobi matrix the first two modes have respectively zero and one sign change, hence reflection signs $s=+1,-1$ in that order. Indeed the leading vector is positive and a symmetric vector cannot have exactly one change after zeros are removed.
+
+For a nonzero eigenvalue of this block $\lambda=z+z^{-1}$, $z\ne\pm1$, the path values are proportional to $z^{d-i}+s z^i$, $0\le i\le d$. The leaf values are their hub value divided by $\lambda$. Thus the exact equation at the left hub and its equivalent form are
+\[
+ (\lambda-k/\lambda)(z^d+s)=z^{d-1}+s z,\qquad
+ \boxed{z^{d+2}(z^2-q)=s(qz^2-1).} \tag{1}
+\]
+The right endpoint follows by reflection. The path vector cannot vanish identically since $z\ne\pm1$. For $\lambda>2$ take $z>1$, put $y=z^2$ and $F(y)=\sqrt y+1/\sqrt y$. The two equations become
+\[
+ y_+-q=(qy_+-1)y_+^{-m},\qquad
+ q-y_-=(qy_--1)y_-^{-m}. \tag{2}
+\]
+Deleting the hubs leaves a path and isolated vertices. Interlacing gives at most two eigenvalues above 2. For $q\ge2$ the first equation has a solution $y_+>q$ by continuity, and its vector is positive. Thus $R=F(y_+)$. If $\beta>2$, the second equation forces $1<y_-<q$, whence $\beta<F(q)$. For $\beta\le2$ this bound is automatic.
+
+\lead{Arithmetic of the modes.} The compressed path can also be written in a rational basis using the unnormalized cluster indicators. Reflection preserves that basis as a set. Its two eigenspaces therefore have rational bases, and their restricted characteristic polynomials have rational coefficients. These coefficients are algebraic integers since all eigenvalues occur in the original integral adjacency matrix. Hence both polynomials are monic and integral. This will allow us to follow each mode under field automorphisms.
+\newpage
+\hd{2\quad A uniform estimate and a short list of candidates}
+\lead{A coarse lower bound.} For $q\ge2$ set $r=q^{2-m}=q^{(1-A)/2}$. Equation (2) gives $0<y_+-q\le r$. In particular $y_+\le2q$ and
+\[
+ (y_+/q)^m\le \exp(mq^{1-m})\le\exp(3/(2\sqrt2))<3,
+ \qquad y_+-q\ge (1-q^{-2})r/3\ge r/4.
+\]
+Here $m\ge3/2$ and $m2^{1-m}$ decreases on that interval. As $F'(y)=(1-1/y)/(2\sqrt y)\ge1/(4\sqrt{2q})$ on $[q,y_+]$,
+\[
+ \gap>F(y_+)-F(q)>\tfrac1{32}q^{-A/2}. \tag{3}
+\]
+\lead{A sharper two-sided estimate.} For $n\ge200$, $q\ge17$ and $A\ge n/2$ we claim
+\[
+ \left|\log\frac{\gap}{L_n(q)}\right|\le n^{-6},\qquad
+ L_n(q)= B(q)q^{-A/2},\qquad B(q)=(1-q^{-1})(1-q^{-2}). \tag{4}
+\]
+Indeed $100nr\le100n\,17^{1/2-n/4}< n^{-6}$ by checking 200 and differentiating the log ratio. Write $H(y)=(qy-1)y^{-m}$. On $|y-q|\le2r$ we have $y>2$, $m<n$, and both $|(\log H)'|$ and $|(\log F')'|$ are at most $2n$, directly by differentiation. Thus $H(y)\le e^{4nr}H(q)<2r$. The second equation in (2) has a root between $q-2r$ and $q$. This gives $\beta$ by interlacing and the distinct reflection signs. On this same interval $y>q/2$, so $F'(y)\le 1/\sqrt q$. Thus each eigenvalue differs from $F(q)$ by at most $2r/\sqrt q=2q^{-A/2}$. Now
+\[
+ g_n(q)=F'(\xi)\big(H(y_+)+H(y_-)\big),\qquad
+ 2 F'(q)H(q)= L_n(q)
+\]
+for some $\xi$ between the roots. The log error is at most $8nr$, proving (4). Also $\gap<q^{-A/2}$ since $\log B(q)<-1/q$.
+
+\lead{Localization.} Every minimizing parameter belongs to the integer interval
+\[
+ I_n=\{q\ge17:\ n-2q-4\ge n/2\}. \tag{5}
+\]
+First use $q=24$ in (4), giving $g_{\min}<24^{-(n-52)/2}<(n+1)^{-2}$. The paths $k=0,1$ have gap $2\cos u-2\cos(2u)$ with $u=\pi/(n+1)$. For $k=2$, the positive mode is constant on the path with $R=2$, and (1) gives $\beta=2\cos(\pi/(d+2))$. Both gaps exceed $(n+1)^{-2}$ by the sine product formula. On $2\le q\le16$, $(n/2-2-q)\log q$ increases, and $24^{(n-52)/2}>32\cdot16^{(n-36)/2}$ at 200 and thereafter. Apply (3).
+
+If $A<n/2$, that same log function is decreasing for $q\ge n/4-2$, so $q^{A/2}\le(n/4)^{n/4}$. Use $q_0=\lfloor n/8\rfloor$ in (4). We have
+\[
+ q_0^{n/2-2-q_0}\ge (n/8-1)^{3n/8-2}>32(n/4)^{n/4}.
+\]
+The last inequality holds at 200. Its log ratio increases since $n/8-1\ge n/9$ and $\tfrac38\log(n/9)-\tfrac14\log(n/4)>0$ there and thereafter, with the remaining derivative terms positive in sum. This excludes the short paths by (3).
+
+\newpage
+\hd{3\quad Comparing neighboring leaf counts}
+On the real interval spanning $I_n$ put $f(x)=\log B(x)-(n/2-2-x)\log x$. Then
+\[
+ f''(x)=\frac1x+\frac{n/2-2}{x^2}
+ -\frac{2x-1}{x^2(x-1)^2}
+ -\frac{2(3x^2-1)}{x^2(x^2-1)^2}>\frac1x.
+\]
+Indeed for $x\ge17$ the two subtracted terms together are less than $1/x^2$. Integrating with the triangular weight $1-|t|$ on $[-1,1]$ yields a second difference greater than $1/n$. Equation (4) changes this by at most $4n^{-6}$. Hence $\log g_n$ is strictly discretely convex on $I_n$.
+
+\panel{\textbf{Consequence.} Two distinct minima would have to be adjacent. Conversely any flat step in $I_n$ gives two global minima, since the successive slopes strictly increase and (5) localizes every minimum.}
+
+For $q,q+1\in I_n$ define the squared leading ratio
+\[
+ S_q(A)=\left((q+1)\frac{B(q+1)}{B(q)}\right)^2
+         \left(\frac{q}{q+1}\right)^A.
+\]
+The exponent uses $A$ for the first tree. Adding one leaf at each end changes $A$ to $A-2$. From (4),
+\[
+ \left|2\log\frac{g_n(q+1)}{g_n(q)}-\log S_q(A)\right|\le4n^{-6}. \tag{6}
+\]
+This gives the direction whenever the right-hand error is smaller than $|\log S_q(A)|$. We make no uniform Diophantine assumption about this separation.
+
+\lead{The smaller parameters.} The following integers $j$ satisfy
+$S_q(j)>1+10^{-4}$ and $S_q(j+1)<1-10^{-4}$.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{c|rrrrrrrrr}
+\toprule
+$q$&17&18&19&20&21&22&23&24&25\\
+$j$&101&109&116&124&132&141&149&157&166\\
+\midrule
+$q$&26&27&28&29&30&31&32&33&\\
+$j$&174&183&191&200&209&218&227&236&\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are direct rational inequalities. For a short verification, set $T=q/(q+1)$, $D=((q+1)B(q+1)/B(q))^2$. Check $10000DT^j>10001$ and $10000DT^{j+1}<9999$ in each column. The accompanying Python script performs these checks using integer fractions. Since $S_q(A)$ decreases in $A$, (6) excludes equality for \emph{all} integer $A$ in range for these parameters.
+
+\lead{The remaining case.} For Sections 4 and 5 assume $q,q+1\in I_n$, $q\ge34$ and $g_n(q)=g_n(q+1)$. Both trees have their two largest eigenvalues above 6. Indeed $F(34)=35/\sqrt{34}>6+1/500$ and $F(q)-\beta\le 2r$ by the root bounds on page 2. Moreover all four positive outliers lie in an interval of width below 1, since $F(q+1)-F(q)\le1/(2\sqrt q)$ and each endpoint error is at most $2r$ for its tree.
+
+\lead{Selecting the winner once ties are excluded.} Binary search on $I_n$ using the sign of $S_q(A)-1$ whenever $|S_q(A)-1|>8n^{-6}$. This is valid by (6) and $e^{4n^{-6}}-1<8n^{-6}$. At most one step can be ambiguous, since successive $\log S$ values increase by more than $2/n$ by the second difference bound. If encountered, the two counts at that step are the only candidates. Bisect both pairs of roots by exact path inertia until the gap intervals separate. The proof on pages 4--5 guarantees termination. The supplied selector returns the leaf count $k=q+1$ for the winning parameter.
+\newpage
+\hd{4\quad What an exact tie forces under conjugation}
+Take a common splitting field over $\Q$ of the two adjacency polynomials, with Galois group $G$. All the roots are real. A conjugate of a nonzero eigenvalue retains its reflection sign because reflection commutes with adjacency and its two subspaces are defined over $\Q$. Call an image \emph{large} when its modulus exceeds 2. In each tree the only large roots are $\pm R,\pm\beta$, by bipartite symmetry and interlacing.
+
+\lead{Separation inside the band.} Neither tree has eigenvalue 2. At 2 the symmetric path solution is constant, requiring $k=2$. The antisymmetric solution is affine with endpoint ratio $1-2/d$, requiring $k=2+4/d$. Neither is possible here, and symmetry excludes $-2$. For a nonzero root $2\cos\theta$ in the band, $0<\theta<\pi$, (1) gives
+\[
+ e^{i(d+2)\theta}\frac{e^{2i\theta}-q}{q e^{2i\theta}-1}=s.
+\]
+A continuous argument has derivative bounded in modulus by $d+2+2/(q-1)+2q/(q-1)<n+4$. Thus roots of opposite reflection signs have angular separation at least $\pi/(n+4)$. Their eigenvalues differ by at least $4/(n+4)^2$, by the cosine difference identity and $\sin t\ge2t/\pi$ on $[0,\pi/2]$. Indeed for angles $\theta<\phi$ the eigenvalue difference is at least $4\sin^2((\phi-\theta)/2)$, since $\sin((\phi+\theta)/2)\ge\sin((\phi-\theta)/2)$. The common gap satisfies $g<17^{-n/4}<4/(n+4)^2$ by (4) and (5).
+
+\lead{Pointwise equality of counts.} Write $R',\beta'$ for the second tree. For each $\sigma\in G$ let $N(\sigma)$ count the large entries of $(\sigma R,\sigma\beta)$, and define $N'$ likewise. We claim
+\[
+             N(\sigma)=N'(\sigma)\qquad(\sigma\in G). \tag{7}
+\]
+Applying $\sigma$ to $R-\beta=R'-\beta'$ gives identical transformed differences. Classify their absolute values in the fixed real embedding.
+
+With zero large entries the absolute difference is at most 4 and strictly greater than the common gap. With one it is greater than 4 and at most $M+2$, where $M$ is the largest positive outlier of either tree. With two, the moduli are distinct since $\sigma(R^2-\beta^2)\ne0$. The absolute difference is therefore the common gap or the sum of the two positive outliers. This sum exceeds $M+2$ since all outliers in modulus exceed 6 and differ by less than 1. The three possibilities are disjoint.
+
+\lead{Factors after removing zero roots.} No nonzero eigenvalue of either tree can have all conjugates in $[-2,2]$. Otherwise for such a $\lambda$, adjoin $z$ satisfying $z^2-\lambda z+1=0$. It is an algebraic integer, and every conjugate of $z$ has modulus one. Equation (1) gives
+\[
+             z^{d+4}+s=q(z^{d+2}+s z^2).
+\]
+In $\Q(z)$ all conjugates of the algebraic integer in parentheses have modulus at most $2/q<1$. Its integer norm must vanish. Both sides vanish, forcing $z^4=1$, which gives only $0,\pm2$ for $\lambda$. These were excluded. Consequently each irreducible factor of a reflection polynomial after removing zero roots contains an outlier. This norm computation does not require $z$ to belong to the original splitting field.
+
+\panel{\textbf{Why both parts are needed.} Equation (7) is stronger than an equality of averages. If both mode polynomials factor, the averages alone could agree for different degree pairs. Equality for every automorphism will recover the individual stabilizer subgroups in that case.}
+
+\newpage
+\hd{5\quad Orbit sizes contradict the count identity}
+Equip $G$ with uniform probability, so each conjugate in an orbit is equally likely. The reflection polynomials are monic and integral by page 1. Their dimensions below refer to the compressed path. This path has precisely one zero eigenvalue in odd dimension and none in even dimension, by simplicity and bipartite symmetry.
+
+\lead{Odd $\ell=2h+1$.} The alternating sign change on a bipartite path preserves reflection type. The symmetric and antisymmetric dimensions are $h+2,h+1$. After removing a possible zero, the polynomials are polynomials in $\lambda^2$ of degrees $a=\lfloor(h+2)/2\rfloor$, $b=\lfloor(h+1)/2\rfloor$. Each has just one large squared root, respectively $R^2,\beta^2$. For any nonzero root $\lambda$, some $\sigma\in G$ gives $|\sigma\lambda|>2$ by Section 4. Then $\sigma(\lambda^2)=(\sigma\lambda)^2>4$. Thus every irreducible factor in the squared variable contains that block's sole root above 4. The squared roots are simple after pairing $\pm\lambda$, so each reduced polynomial is irreducible. Thus $\mathbb E N=1/a+1/b$. Replacing $h$ by $h-1$ decreases exactly one degree by one and increases this expectation, contradicting (7).
+
+\lead{Even $\ell=2h$.} The alternating sign change swaps reflection types. The symmetric polynomial has degree $H=h+1$ and its large roots are $R,-\beta$. The second symmetric polynomial has degree $h$. In either tree a degree-$D$ symmetric polynomial is irreducible or splits into exactly two irreducibles, one per large root. Count the images of $R,-\beta$, which leaves $N$ unchanged. Each root has probability $2/D$ of being large in the irreducible case. In the split case exactly one image in each orbit is large. Thus for the corresponding count we have
+\[
+ \mathbb E N =
+ \begin{cases}
+ 4/D & \text{if irreducible},\\
+ 1/a+1/b\ge4/D & \text{if the factor degrees are }a,b.
+ \end{cases}
+\] The first polynomial must split, as $4/H<4/h$.
+
+If both split, $N$ is the sum of the indicators of the two stabilizer subgroups of its large roots, since each orbit contains just one large root. The same holds for $N'$. Such a sum determines the unordered pair of subgroups. It gives their union and intersection. Every subgroup inside the union lies in one of the two, since a group cannot be the union of two proper subgroups (multiply elements exclusive to each). Hence incomparable subgroups are recovered as the inclusion-maximal subgroups lying inside the union, and in the nested case the union and intersection are the pair. Matching indices would give equal degree sums $H=h$, impossible.
+
+\lead{The mixed case.} Let the second polynomial be irreducible. Then $a+b=H$ and $H/(ab)=4/h$, so $(a-b)^2=H$. Write $H=t^2$, $a=t(t-1)/2$ for the smaller degree. Let $K$ stabilize the large root of the smaller factor, so $[G:K]=a$. Every element of $K$ must send at least one of $R',-\beta'$ to one of those two roots by (7). Fix a source $x$ and target $y$ from $\{R',-\beta'\}$. The source stabilizer $J$ has index $h$. If $\sigma_0\in K$ sends $x$ to $y$, then
+\[
+ \{\sigma\in K:\sigma x=y\}=\sigma_0(K\cap J),\qquad
+ \frac{|K\cap J|}{|K|}=\frac{a}{[G:K\cap J]}
+ \le\frac{a}{\operatorname{lcm}(a,h)}=\frac{\gcd(a,h)}{h}.
+\]
+Here both indices divide $[G:K\cap J]$. But $\gcd(a,h)\le\gcd(t(t-1),t^2-1)=t-1$, so the four fractions sum to at most $4/(t+1)<1$ since $h\ge 51$. This contradiction proves the theorem. \hfill$\square$
+
+{\small\color{ink}\textbf{Sources and scope.} [1] I. Jovovi\'c, T. Koledin and Z. Stani\'c, \href{https://doi.org/10.26493/1855-3974.992.68d}{Trees with small spectral gap} (2018).
+[2] D. Cai, Z. Chen and X.-D. Zhang, \href{https://arxiv.org/abs/2610.02913}{A finite threshold for the double-comet conjecture} (2026), Theorem 1.2.
+[3] \href{https://github.com/luckyseoul/double-comet/tree/d632f43569cd9d8579a439c9f57acb3391e344e7/uniqueness}{Perry, double-comet, finite checks through 200}. This AI-assisted argument is independent of [3]. It gives uniqueness without a closed rounding formula for the optimal parameter.}
+\end{document}

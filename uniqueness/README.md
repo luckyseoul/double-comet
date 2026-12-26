@@ -1,4 +1,10 @@
-# One winning shape at each size through 200
+# Uniqueness of the minimum-gap double comet
+
+## Analytic proof from 200 onward
+
+The [companion note](analytic/double-comet-uniqueness.pdf) proves uniqueness of the optimal leaf count within the balanced family for every n ≥ 200. Applying the structural theorem of [Cai, Chen and Zhang](https://arxiv.org/abs/2610.02913) gives uniqueness among all trees in that range. The argument is independent of the finite calculation below. See the [proof guide, checks and exact selector](analytic/README.md).
+
+## Finite certificate through 200
 
 A Gemini-assisted review suggested checking uniqueness at each size. This implementation compares the gaps independently within the balanced double-comet family. Extending the conclusion to all trees uses the structural result in the [research draft](../double-comet.pdf).
 
@@ -25,4 +31,4 @@ Run from the repository root.
 
 This reuses the [main verifier](../verify.py) for orders 21–43, changing only its trial upper bound to the certified upper endpoint rounded upward on the original grid. It gives 1,410 keys and 50,931 joins. The [original run](../results.txt) gives 1,460 and 54,491. Both exclude the same competing shapes. The counts measure work performed by the verifier. Multiple joins can describe the same tree.
 
-This AI-assisted check does not establish uniqueness above 200. Independent review is pending.
+The finite certificate ends at 200. Both the calculation and the companion note are AI-assisted and await external review.

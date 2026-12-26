@@ -1,6 +1,6 @@
 # The double-comet conjecture for trees
 
-[Read the research draft](double-comet.pdf) · [See the winning shapes](uniqueness/winners.csv) · [Run the benchmark](benchmark.py) · [LaTeX source](double-comet.tex)
+[Structural draft](double-comet.pdf) · [Uniqueness proof](uniqueness/analytic/double-comet-uniqueness.pdf) · [See the winning shapes](uniqueness/winners.csv) · [Run the benchmark](benchmark.py) · [LaTeX source](double-comet.tex)
 
 Take 21 dots and 20 links. Connect all the dots without making a loop. Mathematicians call the result a **tree**. Which arrangement makes its two largest eigenvalues as close as possible?
 
@@ -32,9 +32,13 @@ With a fixed number of dots, adding a leaf to each end costs two dots from the p
 
 ![Staircase of winning leaf counts per hub, rising from zero at 2 through 8 vertices to 5 at 21, 14 at 100, 23 at 179 and 25 at 200.](visuals/leaves.svg)
 
-A [separate check](uniqueness/README.md) compared **9,803 distinct balanced double comets** across all 199 sizes from 2 through 200. Each size had exactly one winning shape, ignoring how the dots are named. **Uniqueness beyond 200 remains open in this work.**
+A [separate check](uniqueness/README.md) compared **9,803 distinct balanced double comets** across all 199 sizes from 2 through 200. Each size had exactly one winning shape, ignoring how the dots are named.
 
 The closest race by percentage came at **179 vertices**. A 133-dot path with 23 leaves per end beat a 135-dot path with 22 leaves per end. The runner-up’s gap was just **0.00665%** larger.
+
+**From 200 vertices onward**, a [companion proof](uniqueness/analytic/double-comet-uniqueness.pdf) shows that exactly one leaf count wins. The path equations narrow a possible tie to neighboring counts. An exact tie would mean that whenever we apply the same algebraic conjugation to both leading pairs, the same number of entries in each pair land outside the interval [−2, 2]. Shortening the path by two makes that impossible. The argument uses no additional census. External review is pending.
+
+The [exact selector](uniqueness/analytic/README.md) returns the winning number of leaves per hub for any given tree size of 200 or more. For example, running `python3 -I uniqueness/analytic/optimal_leaves.py 200` gives **25**.
 
 ## Why it matters for computers
 
@@ -108,6 +112,11 @@ Run from the repository root with Python 3.9 or later. No Python packages, exter
 
 The exact checks throw an exception if an inequality fails or a zero pivot occurs. Require both a successful exit and the final PASS line. To build the note, run pdflatex twice on double-comet.tex with a standard TeX Live installation.
 
+To check the fixed inequalities and run the selector tests for the [companion proof](uniqueness/analytic/README.md), use the following commands.
+
+    python3 -I uniqueness/analytic/check_thresholds.py
+    python3 -I uniqueness/analytic/test_selector.py -v
+
 To reproduce the separate [uniqueness check](uniqueness/README.md) and regenerate the four diagrams from the results, run the commands below. The comparison uses rational bounds. Only the drawings and decimal labels use rounded values.
 
     python3 -I uniqueness/check.py > rerun-winners.csv
@@ -122,4 +131,4 @@ To reproduce the separate [uniqueness check](uniqueness/README.md) and regenerat
 1. I. Jovović, T. Koledin and Z. Stanić, Trees with small spectral gap, Ars Mathematica Contemporanea 14 (2018), 197–207. https://doi.org/10.26493/1855-3974.992.68d
 2. D. Cai, Z. Chen and X.-D. Zhang, A finite threshold for the double-comet conjecture, 2026. https://arxiv.org/abs/2610.02913v1
 
-The draft and computations were prepared with AI assistance. Independent review is pending.
+The drafts and computations were prepared with AI assistance. External review is pending.
